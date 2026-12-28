@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="告別 2026，迎接 2027。送給每一位努力生活的你，一份帶著笑容的新年祝福。">
+  <title>再見 2026 · 你好 2027｜新年祝福</title>
+  <style>
+    :root { --bg:#080d1c; --panel:rgba(18,27,49,.78); --panel-border:rgba(231,196,126,.2); --gold:#e8c783; --gold-light:#ffe9b6; --cream:#fff8e9; --muted:#aab4c8; --text:#f7f2e8; --accent:#9bb6ef; --shadow:0 22px 70px rgba(0,0,0,.28); }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -15%,rgba(72,93,143,.34),transparent 55%),radial-gradient(circle at 10% 45%,rgba(93,65,118,.12),transparent 30%),linear-gradient(180deg,#080d1c 0%,#10182c 55%,#080d1c 100%); font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
+    #fireworks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+    .stars,.stars::before,.stars::after { position:fixed; inset:0; content:""; pointer-events:none; z-index:0; background-image:radial-gradient(1px 1px at 8% 18%,#fff 80%,transparent),radial-gradient(1px 1px at 22% 62%,#e8c783 80%,transparent),radial-gradient(2px 2px at 77% 20%,#fff 80%,transparent),radial-gradient(1px 1px at 91% 70%,#fff 80%,transparent),radial-gradient(1px 1px at 62% 83%,#e8c783 80%,transparent),radial-gradient(1px 1px at 44% 31%,#fff 80%,transparent); opacity:.5; }
+    .stars::before { transform:translate(25px,45px); opacity:.45; } .stars::after { transform:translate(-35px,90px); opacity:.3; }
+    .wrap { position:relative; z-index:2; width:min(1100px,calc(100% - 36px)); margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+    .brand { color:var(--gold); letter-spacing:.16em; font-size:.78rem; font-weight:700; } .year-tag { color:var(--muted); font-size:.78rem; letter-spacing:.08em; }
+    .hero { min-height:690px; display:grid; place-items:center; text-align:center; padding:58px 0 92px; }
+    .eyebrow { color:var(--gold); letter-spacing:.34em; font-size:.78rem; font-weight:700; }
+    h1 { margin:20px 0 12px; font-size:clamp(3rem,10vw,7.2rem); line-height:1.08; letter-spacing:.04em; font-weight:800; }
+    h1 .old { color:rgba(255,248,233,.62); } h1 .new { display:block; color:var(--gold-light); text-shadow:0 0 34px rgba(232,199,131,.2); }
+    .hero-sub { color:#d0d6e2; font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.9; margin:22px auto 34px; max-width:620px; }
+    .countdown { display:flex; justify-content:center; gap:clamp(9px,2vw,18px); margin:28px 0 34px; }
+    .time-box { min-width:76px; padding:15px 12px 12px; border:1px solid var(--panel-border); background:rgba(14,22,41,.72); border-radius:16px; box-shadow:var(--shadow); }
+    .time-box strong { display:block; font-size:clamp(1.55rem,5vw,2.4rem); color:var(--gold-light); font-variant-numeric:tabular-nums; }
+    .time-box span { display:block; margin-top:4px; color:var(--muted); font-size:.72rem; letter-spacing:.12em; }
+    .btn-row { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    button { border:0; border-radius:999px; padding:13px 22px; cursor:pointer; font:inherit; font-weight:700; transition:transform .2s,box-shadow .2s,background .2s; }
+    button:hover { transform:translateY(-2px); } button:focus-visible,input:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .primary { color:#1a1a20; background:linear-gradient(135deg,#f5dda8,#d5ad66); box-shadow:0 8px 28px rgba(213,173,102,.2); }
+    .secondary { color:var(--cream); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); }
+    section { padding:74px 0; } .section-head { text-align:center; margin-bottom:34px; }
+    .section-head small { color:var(--gold); letter-spacing:.25em; font-weight:700; } h2 { margin:10px 0; font-size:clamp(1.8rem,5vw,2.8rem); }
+    .section-head p { color:var(--muted); line-height:1.8; margin:0 auto; max-width:620px; }
+    .card { border:1px solid var(--panel-border); border-radius:24px; background:var(--panel); box-shadow:var(--shadow); backdrop-filter:blur(14px); }
+    .wish-card { max-width:760px; margin:auto; padding:clamp(24px,5vw,44px); text-align:center; } .wish-icon { font-size:2rem; }
+    #wishText { min-height:88px; display:grid; place-items:center; font-size:clamp(1.15rem,3vw,1.55rem); line-height:1.9; color:var(--cream); margin:18px 0 26px; }
+    .goal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } .goal { padding:25px; min-height:190px; }
+    .goal .emoji { font-size:1.8rem; } .goal h3 { color:var(--gold-light); margin:13px 0 8px; }
+    .goal p { color:var(--muted); line-height:1.8; margin:0; font-size:.94rem; }
+    .goal-form { display:flex; gap:10px; margin:22px auto 0; max-width:620px; }
+    .goal-form input { flex:1; min-width:0; color:var(--text); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:13px 17px; font:inherit; }
+    .goal-form input::placeholder { color:#929db2; } #customGoals { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px; }
+    .custom-goal { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; } .custom-goal span { overflow-wrap:anywhere; }
+    .remove-goal { padding:5px 10px; color:#e9c9c9; background:rgba(255,255,255,.08); font-size:.8rem; }
+    .note { text-align:center; color:var(--muted); font-size:.82rem; margin-top:16px; }
+    .closing { text-align:center; padding:85px 20px 100px; } .closing .big { color:var(--gold-light); font-size:clamp(2rem,7vw,4.5rem); font-weight:800; line-height:1.35; }
+    .closing p { color:var(--muted); line-height:1.9; } footer { text-align:center; color:#77839b; padding:25px 10px 38px; border-top:1px solid rgba(255,255,255,.08); font-size:.8rem; }
+    .toast { position:fixed; z-index:5; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 18px; border-radius:999px; background:#f2dba9; color:#1a1a20; font-weight:700; transition:.25s; box-shadow:var(--shadow); text-align:center; width:max-content; max-width:calc(100% - 32px); }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:720px) { .hero { min-height:620px; padding:42px 0 72px; } .goal-grid { grid-template-columns:1fr; } .goal { min-height:auto; } #customGoals { grid-template-columns:1fr; } .goal-form { flex-direction:column; } .goal-form button { width:100%; } header { padding:18px 0; } }
+    @media(max-width:380px) { .time-box { min-width:63px; padding:12px 8px; } .time-box span { letter-spacing:.04em; } .brand { letter-spacing:.08em; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div><canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header><div class="brand">A NEW CHAPTER</div><div class="year-tag">2026 → 2027</div></header>
+    <main>
+      <section class="hero" aria-labelledby="heroTitle"><div>
+        <div class="eyebrow">GOODBYE 2026 · HELLO 2027</div>
+        <h1 id="heroTitle"><span class="old">再見 2026</span><span class="new">你好 2027</span></h1>
+        <p class="hero-sub">今年辛苦了！不管今年過得像開外掛，還是像一直在讀取中的網頁，<br>你都成功走到這裡了。下一年，繼續閃閃發光吧！</p>
+        <div class="countdown" aria-label="距離 2027 年還有">
+          <div class="time-box"><strong id="days">00</strong><span>天 DAYS</span></div><div class="time-box"><strong id="hours">00</strong><span>時 HOURS</span></div><div class="time-box"><strong id="minutes">00</strong><span>分 MIN</span></div><div class="time-box"><strong id="seconds">00</strong><span>秒 SEC</span></div>
+        </div>
+        <div class="btn-row"><button class="primary" id="fireworkBtn" type="button">🎆 放一場煙火</button><button class="secondary" id="shareBtn" type="button">✉ 分享新年祝福</button></div>
+      </div></section>
+      <section aria-labelledby="wishTitle">
+        <div class="section-head"><small>A LITTLE GOOD LUCK</small><h2 id="wishTitle">抽一張新年祝福</h2><p>今天的好運可能還在路上，先抽一句祝福幫它導航。</p></div>
+        <div class="card wish-card"><div class="wish-icon">🥂</div><div id="wishText" aria-live="polite">願你新的一年，煩惱少一點、存款多一點，快樂永遠不缺席！</div><button class="primary" id="newWishBtn" type="button">再抽一句祝福 ✨</button></div>
+      </section>
+      <section aria-labelledby="goalTitle">
+        <div class="section-head"><small>MAKE IT HAPPEN</small><h2 id="goalTitle">2027 新年目標清單</h2><p>目標不用一次完成，先開始就很厲害。把想做的事寫下來，讓新的一年有方向。</p></div>
+        <div class="goal-grid">
+          <article class="card goal"><div class="emoji">🌱</div><h3>持續成長</h3><p>學一項新技能，保持好奇心。每天進步一點點，年底回頭看會很有感。</p></article>
+          <article class="card goal"><div class="emoji">💪</div><h3>照顧自己</h3><p>好好吃飯、適度運動、安心休息。健康不是待辦事項的最後一項。</p></article>
+          <article class="card goal"><div class="emoji">💰</div><h3>累積自由</h3><p>理性消費、持續存錢，也記得把預算留給真正讓自己快樂的事。</p></article>
+        </div>
+        <form class="goal-form" id="goalForm"><input id="goalInput" type="text" maxlength="70" placeholder="寫下一個你想完成的小目標…" aria-label="輸入新年目標" required><button class="primary" type="submit">＋ 加入我的目標</button></form>
+        <div id="customGoals" aria-live="polite"></div><p class="note">自訂目標只會儲存在目前瀏覽器，不會上傳到任何伺服器。</p>
+      </section>
+      <section class="closing"><div class="eyebrow">CHEERS TO NEW BEGINNINGS</div><div class="big">新的一年，<br>請繼續對自己好一點。</div><p>願你有勇氣嘗試、有底氣選擇，<br>也有運氣在平凡日子裡遇見驚喜。<br>2027，新年快樂！</p><button class="secondary" id="shareBottomBtn" type="button">把這份祝福分享出去 ↗</button></section>
+    </main>
+    <footer>Made with ✨ and a little hope · 迎接 2027</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const newYear = new Date("2027-01-01T00:00:00+08:00").getTime();
+    const $ = (id) => document.getElementById(id);
+    const pad = (n) => String(n).padStart(2,"0");
+    function updateCountdown() {
+      const distance = newYear - Date.now();
+      if (distance <= 0) {
+        ["days","hours","minutes","seconds"].forEach(id => $(id).textContent="00");
+        $("heroTitle").innerHTML='<span class="new">2027 新年快樂！</span>';
+        $("wishText").textContent="新的一年正式開始！願你平安、快樂、好運連連，想做的事都一步步實現！";
+        return;
+      }
+      $("days").textContent=pad(Math.floor(distance/86400000));
+      $("hours").textContent=pad(Math.floor(distance/3600000)%24);
+      $("minutes").textContent=pad(Math.floor(distance/60000)%60);
+      $("seconds").textContent=pad(Math.floor(distance/1000)%60);
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+    const wishes=[
+      "願你新的一年，煩惱少一點、存款多一點，快樂永遠不缺席！",
+      "希望你的 2027：工作順利不加班，想吃的美食都不用排隊。",
+      "願你每次努力都有收穫，每次休息都沒有罪惡感。",
+      "新的一年，願你的願望清單不只收藏，還能一項一項打勾！",
+      "祝你今年遇到的 bug 都能修好，遇到的好運都不要過期。",
+      "願你有錢有閒有健康，偶爾耍廢也理直氣壯。",
+      "新年不求一步登天，只求每天都比昨天更接近想要的生活。",
+      "願你吃得下美食、睡得著好覺，笑起來比去年更大聲。",
+      "希望 2027 的你，少一點內耗，多一點行動，還有很多好運。",
+      "願所有來不及完成的事，都能在新的一年找到剛好的時機。"
+    ];
+    let lastWish=-1;
+    function drawWish(){let index;do{index=Math.floor(Math.random()*wishes.length)}while(index===lastWish&&wishes.length>1);lastWish=index;$("wishText").textContent=wishes[index]}
+    $("newWishBtn").addEventListener("click",drawWish);
+    const STORAGE_KEY="new-year-2027-goals"; let goals=[];
+    try{goals=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(!Array.isArray(goals))goals=[]}catch{goals=[]}
+    function saveGoals(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(goals))}catch{showToast("瀏覽器無法儲存，請檢查儲存空間設定。")}}
+    function renderGoals(){
+      const root=$("customGoals");root.replaceChildren();
+      goals.forEach((goal,index)=>{
+        const item=document.createElement("div");item.className="card custom-goal";
+        const label=document.createElement("span");label.textContent="🎯 "+goal;
+        const remove=document.createElement("button");remove.type="button";remove.className="remove-goal";remove.textContent="移除";remove.setAttribute("aria-label","移除目標 "+goal);
+        remove.addEventListener("click",()=>{goals.splice(index,1);saveGoals();renderGoals()});
+        item.append(label,remove);root.append(item);
+      });
+    }
+    renderGoals();
+    $("goalForm").addEventListener("submit",event=>{
+      event.preventDefault();const value=$("goalInput").value.trim();if(!value)return;
+      if(goals.length>=12){showToast("最多先列出 12 個目標，慢慢完成就好！");return}
+      goals.push(value);saveGoals();renderGoals();$("goalInput").value="";showToast("目標已加入，2027 一起加油！🎯");
+    });
+    const shareMessage="再見 2026，你好 2027！🥂 願新的一年煩惱少一點、快樂多一點，工作順利、健康平安，好運通通不缺席！新年快樂！";
+    async function shareWish(){
+      try{
+        if(navigator.share){await navigator.share({title:"2027 新年快樂",text:shareMessage,url:location.href})}
+        else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(shareMessage+"\n"+location.href);showToast("祝福文字已複製，可以分享給朋友囉！")}
+        else{const area=document.createElement("textarea");area.value=shareMessage+"\n"+location.href;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();const ok=document.execCommand("copy");area.remove();showToast(ok?"祝福文字已複製，可以分享給朋友囉！":"複製未成功，請手動複製祝福文字。")}
+      }catch(error){if(error&&error.name!=="AbortError")showToast("分享功能暫時無法使用，請稍後再試。")}
+    }
+    $("shareBtn").addEventListener("click",shareWish);$("shareBottomBtn").addEventListener("click",shareWish);
+    let toastTimer;
+    function showToast(message){const toast=$("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
+    const canvas=$("fireworks");const ctx=canvas.getContext("2d");let particles=[];let width=0,height=0,dpr=1;
+    function resizeCanvas(){dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+    window.addEventListener("resize",resizeCanvas);resizeCanvas();
+    function burst(x,y){
+      const colors=["#f7d58d","#fff0c4","#9bb6ef","#f3a9a9","#d7b5f5"];const color=colors[Math.floor(Math.random()*colors.length)];const count=48+Math.floor(Math.random()*28);
+      for(let i=0;i<count;i++){const angle=Math.PI*2*i/count;const speed=1.1+Math.random()*3.2;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:55+Math.random()*28,maxLife:83,color,size:1+Math.random()*2})}
+    }
+    function animateFireworks(){
+      ctx.clearRect(0,0,width,height);particles=particles.filter(p=>p.life>0);
+      for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.vy*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.maxLife);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}
+      ctx.globalAlpha=1;requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+    function launchShow(){burst(width*(.25+Math.random()*.5),height*(.18+Math.random()*.42))}
+    $("fireworkBtn").addEventListener("click",()=>{launchShow();setTimeout(launchShow,250);setTimeout(launchShow,520)});
+    setTimeout(launchShow,700);
+  </script>
+</body>
+</html>
